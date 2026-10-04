@@ -14,7 +14,7 @@ export function getInterviewEndTime(interview: Pick<Interview, "scheduled_at" | 
   return new Date(scheduledAt + durationMinutes * 60_000);
 }
 
-export function isActiveInterview(
+export async function isActiveInterview(
   interview: Pick<Interview, "scheduled_at" | "duration_minutes" | "status">,
   now = new Date(),
 ) {
